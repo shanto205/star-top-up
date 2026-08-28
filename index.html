@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>STAR TOP UP</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f5fa;color:#18181f}
+header{
+background:linear-gradient(135deg,#641cff,#a33cff);
+color:#fff;padding:16px;text-align:center;
+position:sticky;top:0;z-index:10
+}
+.logo{font-size:25px;font-weight:900}
+nav{margin-top:10px}
+nav button{
+border:0;border-radius:9px;padding:9px 14px;
+margin:3px;background:#ffffff25;color:white;
+font-weight:bold
+}
+.container{max-width:600px;margin:auto;padding:15px}
+.hero{
+background:linear-gradient(135deg,#17122c,#5420a8);
+color:#fff;text-align:center;padding:30px 15px;
+border-radius:20px;margin-bottom:18px
+}
+.hero .icon{font-size:50px}
+.hero h1{margin:8px 0;font-size:28px}
+.card{
+background:#fff;padding:18px;border-radius:17px;
+margin-bottom:15px;box-shadow:0 5px 20px #0001
+}
+.title{font-size:20px;font-weight:900;margin:20px 0 12px}
+input{
+width:100%;padding:13px;margin:7px 0 12px;
+border:1px solid #ddd;border-radius:10px;font-size:15px;
+outline:none
+}
+input:focus{border-color:#7425ff}
+.btn{
+width:100%;padding:14px;border:0;border-radius:11px;
+background:linear-gradient(135deg,#6c20ff,#a23cff);
+color:#fff;font-size:16px;font-weight:bold;
+cursor:pointer;margin-top:7px
+}
+.btn2{background:#eee;color:#222}
+.packages{
+display:grid;grid-template-columns:repeat(2,1fr);gap:11px
+}
+.package{
+background:#fff;border:2px solid #eee;
+border-radius:15px;padding:15px 7px;
+text-align:center;cursor:pointer
+}
+.package.active{
+border-color:#7425ff;background:#f5efff
+}
+.package .gem{font-size:30px}
+.package b{display:block;margin:6px}
+.price{color:#7025ff;font-weight:bold}
+.payments{
+display:grid;grid-template-columns:repeat(3,1fr);gap:8px
+}
+.pay{
+border:2px solid #eee;border-radius:10px;
+padding:12px 3px;text-align:center;cursor:pointer
+}
+.pay.active{border-color:#7425ff;background:#f5efff}
+.hidden{display:none}
+.user{
+background:#f2ecff;padding:12px;border-radius:10px;
+margin-bottom:10px
+}
+.logout{background:#e53935!important}
+footer{text-align:center;padding:25px;color:#777}
+.modal{
+display:none;position:fixed;inset:0;background:#0008;
+align-items:center;justify-content:center;padding:20px;z-index:50
+}
+.modalbox{
+background:#fff;width:100%;max-width:400px;
+padding:24px;border-radius:18px;text-align:center
+}
+.success{font-size:45px}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">⭐ STAR TOP UP</div>
+
+<nav>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('orders')">📦 Orders</button>
+<button onclick="showPage('account')">👤 Account</button>
+</nav>
+</header>
+
+
+<!-- HOME -->
+
+<div id="home" class="container">
+
+<div class="hero">
+<div class="icon">💎</div>
+<h1>FREE FIRE TOP UP</h1>
+<p>Fast • Easy • Secure</p>
+</div>
+
+<div id="welcome" class="card">
+<h3>👋 Welcome!</h3>
+<p style="margin-top:7px">
+Top Up করতে নিচে Package নির্বাচন করুন।
+</p>
+</div>
+
+<div class="title">💎 Diamond Packages</div>
+
+<div class="packages">
+
+<div class="package" onclick="selectPackage(this,'25 Diamonds','25')">
+<div class="gem">💎</div>
+<b>25 Diamonds</b>
+<div class="price">৳25</div>
+</div>
+
+<div class="package" onclick="selectPackage(this,'50 Diamonds','45')">
+<div class="gem">💎</div>
+<b>50 Diamonds</b>
+<div class="price">৳45</div>
+</div>
+
+<div class="package" onclick="selectPackage(this,'115 Diamonds','85')">
+<div class="gem">💎</div>
+<b>115 Diamonds</b>
+<div class="price">৳85</div>
+</div>
+
+<div class="package" onclick="selectPackage(this,'240 Diamonds','170')">
+<div class="gem">💎</div>
+<b>240 Diamonds</b>
+<div class="price">৳170</div>
+</div>
+
+<div class="package" onclick="selectPackage(this,'610 Diamonds','420')">
+<div class="gem">💎</div>
+<b>610 Diamonds</b>
+<div class="price">৳420</div>
+</div>
+
+<div class="package" onclick="selectPackage(this,'1240 Diamonds','820')">
+<div class="gem">💎</div>
+<b>1240 Diamonds</b>
+<div class="price">৳820</div>
+</div>
+
+</div>
+
+
+<div class="title">🛒 Order</div>
+
+<div class="card">
+
+<label>Player ID</label>
+<input id="playerId" type="number" placeholder="Free Fire Player ID">
+
+<label>Player Name</label>
+<input id="playerName" placeholder="Player Name">
+
+<label>Payment Method</label>
+
+<div class="payments">
+
+<div class="pay" onclick="selectPay(this,'bKash')">
+📱<br>bKash
+</div>
+
+<div class="pay" onclick="selectPay(this,'Nagad')">
+📱<br>Nagad
+</div>
+
+<div class="pay" onclick="selectPay(this,'Rocket')">
+📱<br>Rocket
+</div>
+
+</div>
+
+<button class="btn" onclick="createOrder()">
+🚀 PLACE ORDER
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ORDERS -->
+
+<div id="orders" class="container hidden">
+
+<div class="title">📦 My Orders</div>
+
+<div id="orderList"></div>
+
+</div>
+
+
+<!-- ACCOUNT -->
+
+<div id="account" class="container hidden">
+
+<div class="title">👤 My Account</div>
+
+<div class="card">
+
+<div id="loginArea">
+
+<h3>🔐 Login</h3>
+
+<input id="loginEmail" type="email" placeholder="Email">
+
+<input id="loginPassword" type="password" placeholder="Password">
+
+<button class="btn" onclick="login()">
+🔑 LOGIN
+</button>
+
+<button class="btn btn2" onclick="showRegister()">
+Create New Account
+</button>
+
+</div>
+
+
+<div id="registerArea" class="hidden">
+
+<h3>📝 Create Account</h3>
+
+<input id="regName" placeholder="Your Name">
+
+<input id="regEmail" type="email" placeholder="Email">
+
+<input id="regPassword" type="password" placeholder="Password">
+
+<button class="btn" onclick="register()">
+✅ REGISTER
+</button>
+
+<button class="btn btn2" onclick="showLogin()">
+Back to Login
+</button>
+
+</div>
+
+
+<div id="userArea" class="hidden">
+
+<div class="user">
+👋 Welcome,<br>
+<b id="userName"></b><br>
+<span id="userEmail"></span>
+</div>
+
+<button class="btn logout" onclick="logout()">
+🚪 LOGOUT
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<footer>
+© 2026 STAR TOP UP<br>
+All Rights Reserved
+</footer>
+
+
+<!-- ORDER MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modalbox">
+
+<div class="success">✅</div>
+
+<h2>Order Created</h2>
+
+<p id="orderInfo" style="margin-top:12px"></p>
+
+<button class="btn" onclick="closeModal()">
+DONE
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+let selectedPackage="";
+let selectedPrice="";
+let selectedPayment="";
+
+let users=JSON.parse(localStorage.getItem("starUsers")||"[]");
+let currentUser=JSON.parse(localStorage.getItem("starCurrentUser")||"null");
+let orders=JSON.parse(localStorage.getItem("starOrders")||"[]");
+
+
+function showPage(page){
+
+document.getElementById("home").classList.add("hidden");
+document.getElementById("orders").classList.add("hidden");
+document.getElementById("account").classList.add("hidden");
+
+document.getElementById(page).classList.remove("hidden");
+
+if(page==="orders") loadOrders();
+if(page==="account") updateAccount();
+
+}
+
+
+function selectPackage(el,name,price){
+
+document.querySelectorAll(".package")
+.forEach(x=>x.classList.remove("active"));
+
+el.classList.add("active");
+
+selectedPackage=name;
+selectedPrice=price;
+
+}
+
+
+function selectPay(el,payment){
+
+document.querySelectorAll(".pay")
+.forEach(x=>x.classList.remove("active"));
+
+el.classList.add("active");
+
+selectedPayment=payment;
+
+}
+
+
+function createOrder(){
+
+if(!currentUser){
+alert("🔐 আগে Login করুন।");
+showPage("account");
+return;
+}
+
+let uid=document.getElementById("playerId").value.trim();
+let pname=document.getElementById("playerName").value.trim();
+
+if(!selectedPackage){
+alert("💎 Package নির্বাচন করুন।");
+return;
+}
+
+if(!uid){
+alert("🆔 Player ID দিন।");
+return;
+}
+
+if(!pname){
+alert("👤 Player Name দিন।");
+return;
+}
+
+if(!selectedPayment){
+alert("💳 Payment Method নির্বাচন করুন।");
+return;
+}
+
+let id="ST"+Date.now().toString().slice(-8);
+
+let order={
+id:id,
+email:currentUser.email,
+package:selectedPackage,
+price:selectedPrice,
+playerId:uid,
+playerName:pname,
+payment:selectedPayment,
+status:"Pending"
+};
+
+orders.push(order);
+
+localStorage.setItem("starOrders",JSON.stringify(orders));
+
+document.getElementById("orderInfo").innerHTML=
+"Order ID: <b>"+id+"</b><br><br>"+
+"Package: "+selectedPackage+"<br>"+
+"Player ID: "+uid+"<br>"+
+"Payment: "+selectedPayment+"<br>"+
+"Status: Pending";
+
+document.getElementById("modal").style.display="flex";
+
+}
+
+
+function closeModal(){
+
+document.getElementById("modal").style.display="none";
+
+showPage("orders");
+
+}
+
+
+function loadOrders(){
+
+let box=document.getElementById("orderList");
+
+let myOrders=orders.filter(o=>
+currentUser && o.email===currentUser.email
+);
+
+if(!myOrders.length){
+
+box.innerHTML=
+'<div class="card">📦 এখনো কোনো Order নেই।</div>';
+
+return;
+
+}
+
+box.innerHTML=myOrders.map(o=>`
+
+<div class="card">
+
+<b>🧾 ${o.id}</b>
+
+<p style="margin-top:9px">
+💎 ${o.package}<br>
+🆔 Player ID: ${o.playerId}<br>
+💳 ${o.payment}<br>
+📌 Status: <b>${o.status}</b>
+</p>
+
+</div>
+
+`).join("");
+
+}
+
+
+function register(){
+
+let name=document.getElementById("regName").value.trim();
+let email=document.getElementById("regEmail").value.trim();
+let password=document.getElementById("regPassword").value;
+
+if(!name||!email||!password){
+
+alert("⚠️ সব তথ্য পূরণ করুন।");
+return;
+
+}
+
+if(password.length<6){
+
+alert("⚠️ Password কমপক্ষে 6 characters দিন।");
+return;
+
+}
+
+if(users.some(u=>u.email===email)){
+
+alert("⚠️ এই Email দিয়ে Account আছে।");
+return;
+
+}
+
+let user={
+name:name,
+email:email,
+password:password
+};
+
+users.push(user);
+
+localStorage.setItem("starUsers",JSON.stringify(users));
+
+alert("✅ Account তৈরি হয়েছে। এখন Login করুন।");
+
+showLogin();
+
+}
+
+
+function login(){
+
+let email=document.getElementById("loginEmail").value.trim();
+let password=document.getElementById("loginPassword").value;
+
+let user=users.find(u=>
+u.email===email && u.password===password
+);
+
+if(!user){
+
+alert("❌ Email অথবা Password ভুল।");
+return;
+
+}
+
+currentUser={
+name:user.name,
+email:user.email
+};
+
+localStorage.setItem(
+"starCurrentUser",
+JSON.stringify(currentUser)
+);
+
+alert("✅ Login successful!");
+
+updateAccount();
+
+}
+
+
+function logout(){
+
+currentUser=null;
+
+localStorage.removeItem("starCurrentUser");
+
+updateAccount();
+
+}
+
+
+function updateAccount(){
+
+if(currentUser){
+
+document.getElementById("loginArea").classList.add("hidden");
+document.getElementById("registerArea").classList.add("hidden");
+document.getElementById("userArea").classList.remove("hidden");
+
+document.getElementById("userName").textContent=currentUser.name;
+document.getElementById("userEmail").textContent=currentUser.email;
+
+}else{
+
+document.getElementById("loginArea").classList.remove("hidden");
+document.getElementById("registerArea").classList.add("hidden");
+document.getElementById("userArea").classList.add("hidden");
+
+}
+
+}
+
+
+function showRegister(){
+
+document.getElementById("loginArea").classList.add("hidden");
+document.getElementById("registerArea").classList.remove("hidden");
+
+}
+
+
+function showLogin(){
+
+document.getElementById("loginArea").classList.remove("hidden");
+document.getElementById("registerArea").classList.add("hidden");
+
+}
+
+
+updateAccount();
+
+</script>
+
+</body>
+</html>
